@@ -38,8 +38,8 @@
 ### A. 진단 및 로컬 환경 (2.5h)
 - 읽기: [MIT Missing Semester](https://missing.csail.mit.edu/) — Shell/Git/Debugging은 모르는 부분만 참조.
 - 환경 확인: `python --version`, `git --version`, `node --version`, `npm --version`, `docker --version`, `psql --version` (미설치도 기록). Windows PowerShell에서는 `Get-Command`, `curl.exe` 사용. VS Code/터미널/가상환경 구분.
-- 코딩 진단: Hash Map 문제 1개, 그래프/탐색 문제 1개를 시간 제한 내 풀이·복잡도 설명. 별도 알고리즘 입문 강의는 생략.
-- 실습: 학습 폴더에 로컬 Git 저장소 및 Python venv 구성(사용자 동의). `notes/environment.md`에 실제 버전/누락 사항 기록.
+- 코딩 진단: Hash Map 문제 1개, 그래프/탐색 문제 1개를 풀이하고 복잡도를 설명한다. 초기에는 사용자 요청에 따라 튜터 초안의 핵심 1~2줄을 채우는 연습부터 시작하고 지원 수준을 기록한다. 독립 진단은 이후 별도로 실시하며 기존 통과 기준을 유지한다. 시간 제한을 적용한 진단과 미측정 연습을 구분한다. 별도 알고리즘 입문 강의는 생략.
+- 실습: 학습 폴더에 로컬 Git 저장소 및 Python venv 구성(사용자 동의). 실제 버전/누락 사항은 Git 제외 파일 `notes/environment.local.md`에만 기록하고, `notes/environment.md`에는 비식별 안내만 남긴다.
 
 ### B. Internet / TCP / DNS / TLS (2.5h)
 - 읽기: [MDN How the web works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works), [Cloudflare What is DNS?](https://www.cloudflare.com/learning/dns/what-is-dns/), [What is TCP/IP?](https://www.cloudflare.com/learning/network-layer/what-is-tcp-ip/), [What is TLS?](https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/).

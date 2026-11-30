@@ -27,6 +27,52 @@ Codex의 프로젝트 지침 파일에 대한 [공식 문서](https://developers
 
 학습하면서 Codex가 사용자와 협의하여 `app/`, `labs/`, `notes/`, `evidence/` 등을 생성한다. 초기 상태에는 강의 및 실습 지침만 있고 구현 완료된 앱은 없다.
 
+정제 학습 노트는 날짜 대신 주제 키워드로 관리한다: `notes/shell_paths.md`, `notes/git_basics.md`, `notes/python_venv.md`, `notes/python_collections.md`. 실제 날짜별 이력은 `STUDY_LOG.md`, 테스트 근거는 `evidence/`에서 확인한다.
+
+날짜별 `dev/YYYY-MM-DD` 브랜치는 깨끗한 `main`에서 생성하고, 당일 학습 종료 때 커밋·push하여 독립 보관한다. `main`에는 자동 병합하지 않는다. 다른 날짜의 기록 조회를 위한 브랜치 전환이나 충돌 검사·병합은 사용자 요청으로 진행한다. 새 장비 및 브랜치 전환 시 비공개 파일 제외 규칙을 확인한다.
+
+## 로컬 설정과 공유 파일 관리
+
+실제 경로, 사용자명, 서버 주소와 장비의 상세 버전·설치 현황은 공유하지 않는다. 공개 문서에는 프로젝트 상대 경로, 설정 키, 비식별 결과만 기록한다.
+
+| 파일 | 용도 | Git 관리 |
+|---|---|---|
+| `config/local.example.json` | 설정 키와 빈 값으로 구성한 공용 양식 | 포함 |
+| `config/local.json` | 해당 장비의 실행 파일 경로와 환경 선호 | 제외 |
+| `notes/environment.md` | 공유 가능한 환경 점검 안내 | 포함 |
+| `notes/environment.local.md` | 해당 장비의 상세 점검 결과 | 제외 |
+| `.env`, `.env.*`, `*.local.*`, `.local/` | 비공개 환경값과 로컬 자료 | 제외 (`.env.example`은 예외) |
+
+새 장비에서는 프로젝트 루트에서 예시 파일을 `config/local.json`으로 복사하고, 필요한 경로만 해당 장비에 맞게 입력한다. 기존 로컬 설정은 덮어쓰지 않는다. Git clone으로 비공개 설정은 전달되지 않으므로 장비마다 구성한다. 사용하지 않는 선택 항목은 비워 둔다.
+
+PowerShell에서는 설정을 데이터로 읽어 실행 경로를 참조한다. 설정 파일이 없거나 `python_executable`이 비어 있으면 먼저 구성한다.
+
+```powershell
+$localConfig = Get-Content -LiteralPath ./config/local.json -Raw -Encoding UTF8 | ConvertFrom-Json
+& $localConfig.paths.python_executable -B -c "print('configured interpreter: OK')"
+```
+
+Python에서도 같은 JSON을 표준 라이브러리로 읽을 수 있다. 다음 예시는 프로젝트 루트에서 실행하며 값을 화면에 출력하지 않는다.
+
+```python
+import json
+from pathlib import Path
+
+local_config = json.loads(Path('config/local.json').read_text(encoding='utf-8'))
+python_executable = local_config['paths']['python_executable']
+```
+
+앱에서 `.env`를 사용하게 되면 필요한 로더를 명시한다. 파일을 만드는 것만으로 환경변수가 자동 설정되지는 않는다. JSON이나 `.env`는 암호화 저장소가 아니므로 비공개 파일 자체도 외부에 첨부하지 않는다.
+
+커밋 전에는 다음 순서로 직접 확인한다. 출력 내용에 개인 정보가 없는지 확인한 뒤 공유한다.
+
+1. `git status --short`: 변경 파일을 공유 대상과 로컬 전용으로 분류한다.
+2. `git check-ignore -v -- config/local.json notes/environment.local.md`: 제외 규칙이 적용되는지 확인한다.
+3. `git ls-files -- config/local.json notes/environment.local.md`: 아무 출력도 없어야 한다. 이미 추적된 파일은 `.gitignore`만 추가해도 추적이 해제되지 않는다.
+4. 공유할 파일만 명시적으로 `git add`한 뒤 `git diff --cached --name-only`와 `git diff --cached`로 최종 내용을 검토한다. 실제 경로, 사용자명, 서버 정보와 원본 오류 로그가 없는지 확인한다.
+
+비공개 파일을 강제 추가하지 않는다. 과거 커밋에 들어간 정보는 `.gitignore`로 제거되지 않으므로 발견 시 공개 범위를 별도로 확인한다.
+
 ## 운영 기준
 
 - 목표: 2027-02-28까지 최소 13주 트랙의 필수 게이트 통과 및 로컬에서 재현 가능한 서비스 완성.

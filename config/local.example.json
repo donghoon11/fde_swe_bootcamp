@@ -1,0 +1,17 @@
+{
+  "paths": {
+    "project_root": "",
+    "python_executable": "",
+    "alternative_python_executable": "",
+    "git_executable": "",
+    "node_executable": "",
+    "npm_executable": "",
+    "curl_executable": ""
+  },
+  "preferences": {
+    "primary_environment": "",
+    "shell": "",
+    "linux_fallback": "",
+    "lab_sudo_available": null
+  }
+}

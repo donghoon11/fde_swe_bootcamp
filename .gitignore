@@ -5,6 +5,14 @@
 *.pem
 *.key
 
+# Machine-specific configuration and private reports
+/config/local.*
+!/config/local.example.json
+*.local.*
+.local/
+.envrc
+.envrc.*
+
 # Python
 __pycache__/
 *.py[cod]
